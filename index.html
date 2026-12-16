@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market.md — Торговая площадка Молдовы</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #1a1a1a;
+      --muted: #6e7781;
+      --border: #e2e5ea;
+      --input-border: #cfd5de;
+      --accent: #0077ff;
+      --accent-soft: #eef5ff;
+      --success: #00a859;
+      --danger: #c62828;
+    }
+
+    body.dark {
+      --bg: #0f131a;
+      --surface: #181e29;
+      --surface-2: #1f2735;
+      --text: #eef2f7;
+      --muted: #9aa5b4;
+      --border: #2a3446;
+      --input-border: #364257;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .nav-btn.active-tab {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .nav-btn.google-verified {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    .btn-add {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filters-panel {
+      max-width: 1220px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+    }
+
+    .filters-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filters-box input[type="text"],
+    .filters-box input[type="number"],
+    .filters-box select {
+      padding: 9px 11px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .search-input {
+      flex: 2;
+      min-width: 200px;
+    }
+
+    .price-input {
+      width: 125px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 6px;
+    }
+
+    .btn-reset {
+      background: none;
+      border: 1px solid var(--input-border);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 18px auto 40px;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .ads-grid.compact {
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+
+    .ads-grid.compact .card-img {
+      height: 135px;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .card-price {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .card-phone {
+      font-size: 12px;
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .seller-line {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rating-chip {
+      background: rgba(245, 158, 11, 0.15);
+      color: #d97706;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-size: 12px;
+    }
+
+    .card-meta {
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn-chat {
+      flex: 1;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
+
+    .modal-bg.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 490px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal h2 {
+      font-size: 18px;
+    }
+
+    .close-x {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .modal label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .modal input[type="text"],
+    .modal input[type="tel"],
+    .modal input[type="number"],
+    .modal select,
+    .modal textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .modal textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .hint-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .account-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .review-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-submit {
+      flex: 1;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .chat-list-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .chat-list-item:hover {
+      background: var(--surface-2);
+    }
+
+    .chat-list-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+
+    .chat-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 460px;
+      height: 530px;
+      max-height: 90vh;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg);
+    }
+
+    .msg {
+      max-width: 78%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.35;
+      word-wrap: break-word;
+    }
+
+    .msg-me {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-other {
+      align-self: flex-start;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-author {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    .msg-time {
+      font-size: 10px;
+      opacity: 0.75;
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .chat-input-area {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .chat-input-area button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed var(--input-border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo" id="logoBtn">Market.md</div>
+
+      <div class="header-nav">
+        <button type="button" class="nav-btn active-tab" id="tabAll">Все объявления</button>
+        <button type="button" class="nav-btn" id="tabMine">Мои объявления <span class="badge" id="mineCount">0</span></button>
+        <button type="button" class="nav-btn" id="tabFav">❤️ Избранное <span class="badge" id="favCount">0</span></button>
+        <button type="button" class="nav-btn" id="openChatsBtn">💬 Чаты <span class="badge" id="chatCount">0</span></button>
+        <button type="button" class="nav-btn" id="phoneHeaderBtn">📱 Номер телефона</button>
+        <button type="button" class="nav-btn" id="googleAccountBtn">🔵 Войти через Google</button>
+        <button type="button" class="nav-btn" id="openSettingsBtn">⚙️ Настройки</button>
+        <button type="button" class="btn-add" id="openAddBtn">+ Разместить</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="filters-panel">
+    <div class="filters-box">
+      <div class="filters-row">
+        <input type="text" class="search-input" id="searchInput" placeholder="Поиск по названию или описанию...">
+
+        <select id="categoryFilter">
+          <option value="all">Все категории</option>
+          <option value="Электроника">Электроника</option>
+          <option value="Транспорт">Транспорт</option>
+          <option value="Недвижимость">Недвижимость</option>
+          <option value="Личные вещи">Личные вещи</option>
+          <option value="Запчасти">Запчасти</option>
+          <option value="Другое">Другое</option>
+        </select>
+
+        <select id="regionFilter">
+          <option value="all">Вся Молдова</option>
+          <option value="Копчак">Копчак</option>
+          <option value="Комрат">Комрат</option>
+          <option value="Чадыр-Лунга">Чадыр-Лунга</option>
+          <option value="Вулканешты">Вулканешты</option>
+          <option value="Кишинёв">Кишинёв</option>
+          <option value="Бельцы">Бельцы</option>
+          <option value="Кагул">Кагул</option>
+          <option value="Тирасполь">Тирасполь</option>
+          <option value="Другой город">Другой город</option>
+        </select>
+      </div>
+
+      <div class="filters-row">
+        <input type="number" class="price-input" id="minPrice" placeholder="Цена от (MDL)">
+        <input type="number" class="price-input" id="maxPrice" placeholder="Цена до (MDL)">
+
+        <select id="sortFilter">
+          <option value="newest">Сначала новые</option>
+          <option value="cheap">Дешевле</option>
+          <option value="expensive">Дороже</option>
+        </select>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="onlyWithPhone">
+          Только с телефоном
+        </label>
+
+        <button type="button" class="btn-reset" id="resetFiltersBtn">Сбросить фильтры</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="section-header">
+      <div class="section-title" id="counterTitle">Загрузка объявлений...</div>
+      <div class="status-pill" id="cloudStatus">Подключение к облаку...</div>
+    </div>
+    <div class="ads-grid" id="adsGrid"></div>
+  </main>
+
+  <!-- 1. Профиль Google -->
+  <div class="modal-bg" id="googleModalBg">
+    <div class="modal" id="googleModalContent"></div>
+  </div>
+
+  <!-- 2. Номер телефона -->
+  <div class="modal-bg" id="phoneModalBg">
+    <form class="modal" id="phoneForm">
+      <div class="modal-header">
+        <h2>Ваш номер телефона</h2>
+        <button type="button" class="close-x" data-close="phoneModalBg">✕</button>
+      </div>
+
+      <div class="hint-box">
+        💡 <b>Подсказка:</b> Если вы добавите свой номер телефона, при создании объявлений у вас будет <b>автоматически подставляться ваш номер</b>. Это можно отключить в разделе <b>«Настройки»</b>.
+      </div>
+
+      <div>
+        <label>Номер телефона (Молдова)</label>
+        <input type="tel" id="profilePhoneInput" placeholder="+373 69 000 000" required>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" data-close="phoneModalBg">Отмена</button>
+        <button type="submit" class="btn-submit">Сохранить номер</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 3. Кастомные настройки -->
+  <div class="modal-bg" id="settingsModalBg">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ Настройки</h2>
+        <button type="button" class="close-x" data-close="settingsModalBg">✕</button>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Оформление</label>
+          <select id="settingTheme">
+            <option value="light">Светлая тема</option>
+            <option value="dark">Тёмная тема</option>
+          </select>
+        </div>
+        <div>
+          <label>Сетка карточек</label>
+          <select id="settingCompact">
+            <option value="normal">Обычная</option>
+            <option value="compact">Компактная</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Валюта по умолчанию</label>
+          <select id="settingCurrency">
+            <option value="MDL">MDL (лей)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+        <div>
+          <label>Регион по умолчанию</label>
+          <select id="settingDefaultRegion">
+            <option value="all">Вся Молдова</option>
+            <option value="Копчак">Копчак</option>
+            <option value="Комрат">Комрат</option>
+            <option value="Чадыр-Лунга">Чадыр-Лунга</option>
+            <option value="Вулканешты">Вулканешты</option>
+            <option value="Кишинёв">Кишинёв</option>
+            <option value="Бельцы">Бельцы</option>
+            <option value="Кагул">Кагул</option>
+            <option value="Тирасполь">Тирасполь</option>
+            <option value="Другой город">Другой город</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label>Сохранённый номер телефона</label>
+        <input type="tel" id="settingsPhoneInput" placeholder="Номер не добавлен">
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="autoFillPhoneCheckbox">
+        Автоматически подставлять мой номер телефона в новые объявления
+      </label>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="showPhoneInCardsCheckbox">
+        Показывать номер телефона в карточках объявлений
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-del" id="removePhoneBtn">Удалить номер</button>
+        <button type="button" class="btn-submit" id="saveSettingsBtn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Отзывы о продавце -->
+  <div class="modal-bg" id="reviewsModalBg">
+    <div class="modal" id="reviewsModalContent"></div>
+  </div>
+
+  <!-- 5. Список личных чатов -->
+  <div class="modal-bg" id="chatListModalBg">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>💬 Личные чаты</h2>
+        <button type="button" class="close-x" data-close="chatListModalBg">✕</button>
+      </div>
+      <div id="chatListContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+  </div>
+
+  <!-- 6. Окно чата -->
+  <div class="modal-bg" id="chatModalBg">
+    <div class="chat-modal">
+      <div class="chat-header">
+        <div>
+          <div style="font-weight: 700; font-size: 15px;" id="chatSellerName">Чат по объявлению</div>
+          <div style="font-size: 12px; color: var(--muted);" id="chatAdInfo">Товар</div>
+        </div>
+        <button type="button" class="close-x" id="closeChatBtn">✕</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <form class="chat-input-area" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Напишите сообщение..." autocomplete="off" required>
+        <button type="submit">Отправить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Новое объявление -->
+  <div class="modal-bg" id="addModalBg">
+    <form class="modal" id="addAdForm">
+      <div class="modal-header">
+        <h2>Новое объявление</h2>
+        <button type="button" class="close-x" data-close="addModalBg">✕</button>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Ваше имя</label>
+          <input type="text" id="adSeller" required>
+        </div>
+        <div>
+          <label>Категория</label>
+          <select id="adCategory">
+            <option value="Электроника">Электроника</option>
+            <option value="Транспорт">Транспорт</option>
+            <option value="Недвижимость">Недвижимость</option>
+            <option value="Личные вещи">Личные вещи</option>
+            <option value="Запчасти">Запчасти</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label>Название товара</label>
+        <input type="text" id="adTitle" placeholder="Например: Ноутбук или велосипед" required>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Цена</label>
+          <input type="number" id="adPrice" placeholder="2500" required>
+        </div>
+        <div>
+          <label>Валюта</label>
+          <select id="adCurrency">
+            <option value="MDL">MDL (лей)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label>Регион / населённый пункт</label>
+        <select id="adRegion" required>
+          <option value="Копчак">Копчак</option>
+          <option value="Комрат">Комрат</option>
+          <option value="Чадыр-Лунга">Чадыр-Лунга</option>
+          <option value="Вулканешты">Вулканешты</option>
+          <option value="Кишинёв">Кишинёв</option>
+          <option value="Бельцы">Бельцы</option>
+          <option value="Кагул">Кагул</option>
+          <option value="Тирасполь">Тирасполь</option>
+          <option value="Другой город">Другой город</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Номер телефона <span id="autoFillBadge" style="color:var(--success); font-weight:normal;"></span></label>
+        <input type="tel" id="adPhone" placeholder="+373 69 000 000 (необязательно)">
+      </div>
+
+      <div>
+        <label>Описание</label>
+        <textarea id="adDesc" placeholder="Состояние, комплект, торг..."></textarea>
+      </div>
+
+      <div>
+        <label>Фото товара (сжимается автоматически)</label>
+        <input type="file" id="adPhoto" accept="image/*">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" data-close="addModalBg">Отмена</button>
+        <button type="submit" class="btn-submit" id="publishSubmitBtn">Опубликовать</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 8. Просмотр карточки -->
+  <div class="modal-bg" id="viewModalBg">
+    <div class="modal" id="viewModalContent"></div>
+  </div>
+
+  <!-- Подключение Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // ВСТАВЬ СЮДА СВОЙ firebaseConfig ИЗ КОНСОЛИ FIREBASE:
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "ВСТАВЬ_СЮДА_API_KEY",
+      authDomain: "ВСТАВЬ_СЮДА_AUTH_DOMAIN",
+      projectId: "ВСТАВЬ_СЮДА_PROJECT_ID",
+      storageBucket: "ВСТАВЬ_СЮДА_STORAGE_BUCKET",
+      messagingSenderId: "ВСТАВЬ_СЮДА_SENDER_ID",
+      appId: "ВСТАВЬ_СЮДА_APP_ID"
+    };
+    // =========================================================================
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let ads = [];
+    let allReviews = [];
+    let myChatsList = [];
+    let favorites = JSON.parse(localStorage.getItem("mmd_favs_cloud")) || [];
+    let settings = JSON.parse(localStorage.getItem("mmd_settings_cloud")) || {
+      phone: "",
+      autoFillPhone: true,
+      showPhoneInCards: true,
+      theme: "light",
+      compact: "normal",
+      currency: "MDL",
+      defaultRegion: "all"
+    };
+
+    let currentView = "all";
+    let currentChatRoomId = null;
+    let unsubscribeChatMessages = null;
+
+    function saveLocalSettings() {
+      localStorage.setItem("mmd_settings_cloud", JSON.stringify(settings));
+      localStorage.setItem("mmd_favs_cloud", JSON.stringify(favorites));
+    }
+
+    function openModalById(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("active");
+    }
+
+    function closeModalById(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("active");
+    }
+
+    // Автоматическое сжатие фото перед сохранением в облако (чтобы не превышать лимиты)
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 700;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function toMDL(price, currency) {
+      const p = Number(price) || 0;
+      if (currency === "EUR") return p * 19.5;
+      if (currency === "USD") return p * 18.0;
+      return p;
+    }
+
+    function getSellerRatingText(sellerUid, sellerName) {
+      const list = allReviews.filter(r =>
+        (sellerUid && r.targetUid === sellerUid) || r.targetName === sellerName
+      );
+      if (list.length === 0) return "★ Новый";
+      const avg = (list.reduce((sum, r) => sum + Number(r.rating || 5), 0) / list.length).toFixed(1);
+      return `★ ${avg} (${list.length})`;
+    }
+
+    function applyCustomSettings() {
+      document.body.classList.toggle("dark", settings.theme === "dark");
+      document.getElementById("adsGrid").classList.toggle("compact", settings.compact === "compact");
+      document.getElementById("adCurrency").value = settings.currency || "MDL";
+    }
+
+    function updateHeaderUI() {
+      const phoneBtn = document.getElementById("phoneHeaderBtn");
+      phoneBtn.textContent = settings.phone ? "📱 " + settings.phone : "📱 Номер телефона";
+
+      const googleBtn = document.getElementById("googleAccountBtn");
+      if (currentUser) {
+        googleBtn.textContent = "✓ " + (currentUser.displayName || currentUser.email);
+        googleBtn.classList.add("google-verified");
+      } else {
+        googleBtn.textContent = "🔵 Войти через Google";
+        googleBtn.classList.remove("google-verified");
+      }
+
+      const mineCount = currentUser ? ads.filter(a => a.ownerUid === currentUser.uid).length : 0;
+      document.getElementById("mineCount").textContent = mineCount;
+      document.getElementById("favCount").textContent = favorites.length;
+    }
+
+    /* --- Отслеживание входа через Google --- */
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      updateHeaderUI();
+      renderAds();
+      listenToMyChats();
+    });
+
+    document.getElementById("googleAccountBtn").addEventListener("click", async () => {
+      if (!currentUser) {
+        try {
+          await signInWithPopup(auth, googleProvider);
+        } catch (err) {
+          alert("Ошибка входа Google: " + err.message + "\nПроверь, добавлен ли твой домен GitHub в Firebase -> Authentication -> Settings -> Authorized domains.");
+        }
+        return;
+      }
+
+      // Если уже вошёл — показываем карточку профиля
+      const box = document.getElementById("googleModalContent");
+      box.innerHTML = "";
+
+      const header = document.createElement("div");
+      header.className = "modal-header";
+      header.innerHTML = `<h2>Ваш аккаунт Google</h2>`;
+      const xBtn = document.createElement("button");
+      xBtn.type = "button";
+      xBtn.className = "close-x";
+      xBtn.textContent = "✕";
+      xBtn.addEventListener("click", () => closeModalById("googleModalBg"));
+      header.appendChild(xBtn);
+      box.appendChild(header);
+
+      const card = document.createElement("div");
+      card.className = "account-card";
+      const avatar = document.createElement("img");
+      avatar.className = "avatar-img";
+      avatar.src = currentUser.photoURL || "https://placehold.co/100x100?text=G";
+
+      const info = document.createElement("div");
+      info.innerHTML = `
+        <div style="font-weight:700; font-size:15px;">${currentUser.displayName || "Пользователь"} <span style="color:var(--success); font-size:12px;">✓ Google</span></div>
+        <div style="font-size:13px; color:var(--muted);">${currentUser.email}</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:2px;">Телефон: ${settings.phone || "не добавлен"}</div>
+      `;
+      card.appendChild(avatar);
+      card.appendChild(info);
+      box.appendChild(card);
+
+      const actions = document.createElement("div");
+      actions.className = "modal-actions";
+      const logoutBtn = document.createElement("button");
+      logoutBtn.type = "button";
+      logoutBtn.className = "btn-del";
+      logoutBtn.textContent = "Выйти из аккаунта";
+      logoutBtn.addEventListener("click", async () => {
+        await signOut(auth);
+        closeModalById("googleModalBg");
+      });
+      actions.appendChild(logoutBtn);
+      box.appendChild(actions);
+
+      openModalById("googleModalBg");
+    });
+
+    /* --- Подписка на общие объявления из Firestore в реальном времени --- */
+    const adsQuery = query(collection(db, "ads"), orderBy("createdAtMs", "desc"));
+    onSnapshot(adsQuery, (snapshot) => {
+      ads = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById("cloudStatus").textContent = "🟢 Онлайн • Общая база";
+      updateHeaderUI();
+      renderAds();
+    }, (error) => {
+      document.getElementById("cloudStatus").textContent = "🔴 Ошибка подключения к Firebase";
+      console.error(error);
+    });
+
+    /* --- Подписка на отзывы --- */
+    onSnapshot(collection(db, "reviews"), (snapshot) => {
+      allReviews = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAds();
+    });
+
+    /* --- Отрисовка ленты объявлений --- */
+    function switchView(view) {
+      currentView = view;
+      document.getElementById("tabAll").classList.toggle("active-tab", view === "all");
+      document.getElementById("tabMine").classList.toggle("active-tab", view === "mine");
+      document.getElementById("tabFav").classList.toggle("active-tab", view === "fav");
+      renderAds();
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("categoryFilter").value = "all";
+      document.getElementById("regionFilter").value = settings.defaultRegion || "all";
+      document.getElementById("minPrice").value = "";
+      document.getElementById("maxPrice").value = "";
+      document.getElementById("sortFilter").value = "newest";
+      document.getElementById("onlyWithPhone").checked = false;
+      renderAds();
+    }
+
+    function renderAds() {
+      const grid = document.getElementById("adsGrid");
+      const search = document.getElementById("searchInput").value.toLowerCase().trim();
+      const category = document.getElementById("categoryFilter").value;
+      const region = document.getElementById("regionFilter").value;
+      const minP = parseFloat(document.getElementById("minPrice").value);
+      const maxP = parseFloat(document.getElementById("maxPrice").value);
+      const sort = document.getElementById("sortFilter").value;
+      const onlyPhone = document.getElementById("onlyWithPhone").checked;
+
+      const filtered = ads.filter(ad => {
+        if (currentView === "fav" && !favorites.includes(ad.id)) return false;
+        if (currentView === "mine" && (!currentUser || ad.ownerUid !== currentUser.uid)) return false;
+
+        const textMatch =
+          String(ad.title || "").toLowerCase().includes(search) ||
+          String(ad.desc || "").toLowerCase().includes(search);
+        if (!textMatch) return false;
+
+        if (category !== "all" && ad.category !== category) return false;
+        if (region !== "all" && ad.region !== region) return false;
+        if (onlyPhone && (!ad.phone || ad.phone.trim() === "")) return false;
+
+        const priceInMdl = toMDL(ad.price, ad.currency);
+        if (!isNaN(minP) && priceInMdl < minP) return false;
+        if (!isNaN(maxP) && priceInMdl > maxP) return false;
+
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === "cheap") return toMDL(a.price, a.currency) - toMDL(b.price, b.currency);
+        if (sort === "expensive") return toMDL(b.price, b.currency) - toMDL(a.price, a.currency);
+        return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+      });
+
+      let titlePrefix = "Все объявления";
+      if (currentView === "fav") titlePrefix = "Избранное";
+      else if (currentView === "mine") titlePrefix = "Мои объявления";
+      else if (region !== "all") titlePrefix = "Регион: " + region;
+
+      document.getElementById("counterTitle").textContent = `${titlePrefix} (${filtered.length})`;
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;">Объявлений пока нет</div>`;
+        return;
+      }
+
+      filtered.forEach(ad => {
+        const isFav = favorites.includes(ad.id);
+        const isMine = currentUser && ad.ownerUid === currentUser.uid;
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const catTag = document.createElement("span");
+        catTag.className = "cat-tag";
+        catTag.textContent = ad.category || "Другое";
+
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "fav-btn";
+        favBtn.textContent = isFav ? "❤️" : "🤍";
+        favBtn.addEventListener("click", () => {
+          favorites = isFav ? favorites.filter(id => id !== ad.id) : [...favorites, ad.id];
+          saveLocalSettings();
+          updateHeaderUI();
+          renderAds();
+        });
+
+        const img = document.createElement("img");
+        img.className = "card-img";
+        img.src = ad.image || "https://placehold.co/500x350/e2e8f0/475569?text=Фото";
+        img.alt = ad.title;
+        img.addEventListener("click", () => openViewModal(ad));
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "card-title";
+        titleEl.textContent = ad.title;
+        titleEl.addEventListener("click", () => openViewModal(ad));
+
+        const priceEl = document.createElement("div");
+        priceEl.className = "card-price";
+        priceEl.textContent = `${Number(ad.price).toLocaleString("ru-RU")} ${ad.currency}`;
+
+        const sellerLine = document.createElement("div");
+        sellerLine.className = "seller-line";
+        const sellerSpan = document.createElement("span");
+        sellerSpan.textContent = `${ad.seller} ✓Google`;
+
+        const ratingBtn = document.createElement("button");
+        ratingBtn.type = "button";
+        ratingBtn.className = "rating-chip";
+        ratingBtn.textContent = getSellerRatingText(ad.ownerUid, ad.seller);
+        ratingBtn.addEventListener("click", () => openReviewsModal(ad.ownerUid, ad.seller));
+
+        sellerLine.appendChild(sellerSpan);
+        sellerLine.appendChild(ratingBtn);
+
+        body.appendChild(titleEl);
+        body.appendChild(priceEl);
+        body.appendChild(sellerLine);
+
+        if (settings.showPhoneInCards !== false && ad.phone) {
+          const phoneEl = document.createElement("div");
+          phoneEl.className = "card-phone";
+          phoneEl.textContent = "📞 " + ad.phone;
+          body.appendChild(phoneEl);
+        }
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "card-meta";
+        metaEl.innerHTML = `<span>📍 ${ad.region}</span><span>${ad.dateStr || "Недавно"}</span>`;
+        body.appendChild(metaEl);
+
+        const actionsEl = document.createElement("div");
+        actionsEl.className = "card-actions";
+
+        const chatBtn = document.createElement("button");
+        chatBtn.type = "button";
+        chatBtn.className = "btn-chat";
+        chatBtn.textContent = "💬 Написать";
+        chatBtn.addEventListener("click", () => openChatForAd(ad));
+        actionsEl.appendChild(chatBtn);
+
+        if (isMine) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del";
+          delBtn.textContent = "Удалить";
+          delBtn.addEventListener("click", async () => {
+            await deleteDoc(doc(db, "ads", ad.id));
+          });
+          actionsEl.appendChild(delBtn);
+        }
+
+        body.appendChild(actionsEl);
+        card.appendChild(catTag);
+        card.appendChild(favBtn);
+        card.appendChild(img);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    /* --- Добавление нового объявления в Firestore --- */
+    document.getElementById("openAddBtn").addEventListener("click", () => {
+      if (!currentUser) {
+        alert("Чтобы разместить объявление, сначала войдите через Google в шапке сайта.");
+        return;
+      }
+
+      document.getElementById("adSeller").value = currentUser.displayName || "Пользователь";
+      document.getElementById("adCurrency").value = settings.currency || "MDL";
+      if (settings.defaultRegion && settings.defaultRegion !== "all") {
+        document.getElementById("adRegion").value = settings.defaultRegion;
+      }
+
+      const phoneField = document.getElementById("adPhone");
+      const badge = document.getElementById("autoFillBadge");
+      if (settings.phone && settings.autoFillPhone) {
+        phoneField.value = settings.phone;
+        badge.textContent = "(подставлен автоматически)";
+      } else {
+        phoneField.value = "";
+        badge.textContent = "";
+      }
+
+      openModalById("addModalBg");
+    });
+
+    document.getElementById("addAdForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const btn = document.getElementById("publishSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Публикация...";
+
+      try {
+        const fileInput = document.getElementById("adPhoto");
+        let imageData = "https://placehold.co/500x350/e2e8f0/475569?text=Без+фото";
+        if (fileInput.files && fileInput.files[0]) {
+          imageData = await compressImage(fileInput.files[0]);
+        }
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+
+        await addDoc(collection(db, "ads"), {
+          ownerUid: currentUser.uid,
+          ownerEmail: currentUser.email,
+          seller: document.getElementById("adSeller").value.trim(),
+          category: document.getElementById("adCategory").value,
+          title: document.getElementById("adTitle").value.trim(),
+          price: Number(document.getElementById("adPrice").value),
+          currency: document.getElementById("adCurrency").value,
+          region: document.getElementById("adRegion").value,
+          phone: document.getElementById("adPhone").value.trim(),
+          desc: document.getElementById("adDesc").value.trim(),
+          image: imageData,
+          dateStr,
+          createdAtMs: Date.now()
+        });
+
+        document.getElementById("adTitle").value = "";
+        document.getElementById("adPrice").value = "";
+        document.getElementById("adDesc").value = "";
+        document.getElementById("adPhoto").value = "";
+        closeModalById("addModalBg");
+      } catch (err) {
+        alert("Ошибка публикации: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Опубликовать";
+      }
+    });
+
+    /* --- Реальные личные чаты в Firestore --- */
+    function listenToMyChats() {
+      onSnapshot(collection(db, "chats"), (snapshot) => {
+        myChatsList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        document.getElementById("chatCount").textContent = myChatsList.length;
+      });
+    }
+
+    document.getElementById("openChatsBtn").addEventListener("click", () => {
+      const container = document.getElementById("chatListContainer");
+      container.innerHTML = "";
+
+      if (!currentUser) {
+        container.innerHTML = `<div class="empty-state">Войдите через Google, чтобы открыть личные чаты.</div>`;
+        openModalById("chatListModalBg");
+        return;
+      }
+
+      if (myChatsList.length === 0) {
+        container.innerHTML = `<div class="empty-state">Активных чатов пока нет.</div>`;
+      } else {
+        myChatsList.forEach(room => {
+          const item = document.createElement("div");
+          item.className = "chat-list-item";
+          item.innerHTML = `
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:700; font-size:14px;">${room.adTitle || "Объявление"}</div>
+              <div style="font-size:12px; color:var(--accent);">Продавец: ${room.sellerName || "Пользователь"}</div>
+              <div style="font-size:13px; color:var(--muted); margin-top:2px;">${room.lastText || "Открыть переписку"}</div>
+            </div>
+          `;
+          item.addEventListener("click", () => {
+            closeModalById("chatListModalBg");
+            openChatRoom(room.id, room.adTitle, room.sellerName);
+          });
+          container.appendChild(item);
+        });
+      }
+      openModalById("chatListModalBg");
+    });
+
+    async function openChatForAd(ad) {
+      if (!currentUser) {
+        alert("Войдите через Google, чтобы написать продавцу.");
+        return;
+      }
+      const roomId = `${ad.id}_${currentUser.uid}`;
+      openChatRoom(roomId, ad.title, ad.seller, ad);
+    }
+
+    function openChatRoom(roomId, adTitle, sellerName, adObj = null) {
+      currentChatRoomId = roomId;
+      document.getElementById("chatSellerName").textContent = sellerName || "Продавец";
+      document.getElementById("chatAdInfo").textContent = adTitle || "Товар";
+      openModalById("chatModalBg");
+
+      if (unsubscribeChatMessages) unsubscribeChatMessages();
+      const msgsQuery = query(collection(db, "chats", roomId, "messages"), orderBy("createdAtMs", "asc"));
+      unsubscribeChatMessages = onSnapshot(msgsQuery, (snap) => {
+        const container = document.getElementById("chatMessages");
+        container.innerHTML = "";
+        if (snap.empty) {
+          container.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:13px; margin:auto;">Напишите первое сообщение</div>`;
+          return;
+        }
+        snap.forEach(d => {
+          const m = d.data();
+          const isMe = currentUser && m.senderUid === currentUser.uid;
+          const div = document.createElement("div");
+          div.className = "msg " + (isMe ? "msg-me" : "msg-other");
+          div.innerHTML = `
+            <div class="msg-author">${m.senderName || "Пользователь"}</div>
+            <div>${m.text}</div>
+            <div class="msg-time">${m.timeStr || ""}</div>
+          `;
+          container.appendChild(div);
+        });
+        container.scrollTop = container.scrollHeight;
+      });
+    }
+
+    document.getElementById("closeChatBtn").addEventListener("click", () => {
+      if (unsubscribeChatMessages) unsubscribeChatMessages();
+      currentChatRoomId = null;
+      closeModalById("chatModalBg");
+    });
+
+    document.getElementById("chatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || !currentChatRoomId) return;
+
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = "";
+      const now = new Date();
+      const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+
+      await addDoc(collection(db, "chats", currentChatRoomId, "messages"), {
+        senderUid: currentUser.uid,
+        senderName: currentUser.displayName || currentUser.email,
+        text,
+        timeStr,
+        createdAtMs: Date.now()
+      });
+    });
+
+    /* --- Отзывы в Firestore --- */
+    function openReviewsModal(targetUid, targetName) {
+      const box = document.getElementById("reviewsModalContent");
+      box.innerHTML = "";
+
+      const header = document.createElement("div");
+      header.className = "modal-header";
+      header.innerHTML = `<h2>⭐ Отзывы: ${targetName} (${getSellerRatingText(targetUid, targetName)})</h2>`;
+      const xBtn = document.createElement("button");
+      xBtn.type = "button";
+      xBtn.className = "close-x";
+      xBtn.textContent = "✕";
+      xBtn.addEventListener("click", () => closeModalById("reviewsModalBg"));
+      header.appendChild(xBtn);
+      box.appendChild(header);
+
+      const list = allReviews.filter(r =>
+        (targetUid && r.targetUid === targetUid) || r.targetName === targetName
+      );
+
+      const listWrap = document.createElement("div");
+      listWrap.style.cssText = "display:flex; flex-direction:column; gap:8px; max-height:220px; overflow-y:auto;";
+      if (list.length === 0) {
+        listWrap.innerHTML = `<div class="empty-state">Отзывов пока нет.</div>`;
+      } else {
+        list.forEach(r => {
+          const item = document.createElement("div");
+          item.className = "review-item";
+          item.innerHTML = `
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+              <span>${r.authorName} • ${"★".repeat(r.rating)}</span>
+              <span style="font-size:11px; color:var(--muted); font-weight:normal;">${r.dateStr || ""}</span>
+            </div>
+            <div style="font-size:13px;">${r.text}</div>
+          `;
+          listWrap.appendChild(item);
+        });
+      }
+      box.appendChild(listWrap);
+
+      const form = document.createElement("form");
+      form.style.cssText = "display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--border); padding-top:10px;";
+      form.innerHTML = `
+        <div>
+          <label>Ваша оценка</label>
+          <select id="revRating">
+            <option value="5">5 ★ — Отлично</option>
+            <option value="4">4 ★ — Хорошо</option>
+            <option value="3">3 ★ — Нормально</option>
+            <option value="2">2 ★ — Плохо</option>
+            <option value="1">1 ★ — Ужасно</option>
+          </select>
+        </div>
+        <div>
+          <label>Текст отзыва</label>
+          <textarea id="revText" placeholder="Напишите ваш отзыв..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Опубликовать отзыв</button>
+      `;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentUser) {
+          alert("Войдите через Google, чтобы оставить отзыв.");
+          return;
+        }
+        await addDoc(collection(db, "reviews"), {
+          targetUid: targetUid || "",
+          targetName,
+          authorUid: currentUser.uid,
+          authorName: currentUser.displayName || currentUser.email,
+          rating: Number(document.getElementById("revRating").value),
+          text: document.getElementById("revText").value.trim(),
+          dateStr: new Date().toLocaleDateString("ru-RU"),
+          createdAtMs: Date.now()
+        });
+        closeModalById("reviewsModalBg");
+      });
+
+      box.appendChild(form);
+      openModalById("reviewsModalBg");
+    }
+
+    /* --- Просмотр карточки --- */
+    function openViewModal(ad) {
+      const box = document.getElementById("viewModalContent");
+      box.innerHTML = "";
+
+      const header = document.createElement("div");
+      header.className = "modal-header";
+      header.innerHTML = `<h2>${ad.title}</h2>`;
+      const xBtn = document.createElement("button");
+      xBtn.type = "button";
+      xBtn.className = "close-x";
+      xBtn.textContent = "✕";
+      xBtn.addEventListener("click", () => closeModalById("viewModalBg"));
+      header.appendChild(xBtn);
+
+      const img = document.createElement("img");
+      img.src = ad.image;
+      img.style.cssText = "width:100%; max-height:250px; object-fit:cover; border-radius:10px;";
+
+      const price = document.createElement("div");
+      price.style.cssText = "font-size:22px; font-weight:800;";
+      price.textContent = `${Number(ad.price).toLocaleString("ru-RU")} ${ad.currency}`;
+
+      const info = document.createElement("div");
+      info.style.cssText = "font-size:13px; color:var(--muted);";
+      info.textContent = `📍 ${ad.region} • ${ad.category} • Продавец: ${ad.seller} (✓ Google)`;
+
+      const desc = document.createElement("p");
+      desc.style.cssText = "font-size:14px; line-height:1.45;";
+      desc.textContent = ad.desc || "Описание не указано.";
+
+      const actions = document.createElement("div");
+      actions.className = "modal-actions";
+
+      const revBtn = document.createElement("button");
+      revBtn.type = "button";
+      revBtn.className = "btn-cancel";
+      revBtn.textContent = `⭐ Отзывы (${getSellerRatingText(ad.ownerUid, ad.seller)})`;
+      revBtn.addEventListener("click", () => {
+        closeModalById("viewModalBg");
+        openReviewsModal(ad.ownerUid, ad.seller);
+      });
+
+      const chatBtn = document.createElement("button");
+      chatBtn.type = "button";
+      chatBtn.className = "btn-submit";
+      chatBtn.textContent = "💬 Написать продавцу";
+      chatBtn.addEventListener("click", () => {
+        closeModalById("viewModalBg");
+        openChatForAd(ad);
+      });
+
+      actions.appendChild(revBtn);
+      actions.appendChild(chatBtn);
+
+      box.appendChild(header);
+      box.appendChild(img);
+      box.appendChild(price);
+      box.appendChild(info);
+      if (ad.phone) {
+        const phoneBox = document.createElement("div");
+        phoneBox.className = "card-phone";
+        phoneBox.style.fontSize = "14px";
+        phoneBox.textContent = "📞 " + ad.phone;
+        box.appendChild(phoneBox);
+      }
+      box.appendChild(desc);
+      box.appendChild(actions);
+
+      openModalById("viewModalBg");
+    }
+
+    /* --- Телефон и кастомные настройки --- */
+    document.getElementById("phoneHeaderBtn").addEventListener("click", () => {
+      document.getElementById("profilePhoneInput").value = settings.phone || "+373 ";
+      openModalById("phoneModalBg");
+    });
+
+    document.getElementById("phoneForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      settings.phone = document.getElementById("profilePhoneInput").value.trim();
+      saveLocalSettings();
+      updateHeaderUI();
+      closeModalById("phoneModalBg");
+    });
+
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      document.getElementById("settingTheme").value = settings.theme || "light";
+      document.getElementById("settingCompact").value = settings.compact || "normal";
+      document.getElementById("settingCurrency").value = settings.currency || "MDL";
+      document.getElementById("settingDefaultRegion").value = settings.defaultRegion || "all";
+      document.getElementById("settingsPhoneInput").value = settings.phone || "";
+      document.getElementById("autoFillPhoneCheckbox").checked = settings.autoFillPhone !== false;
+      document.getElementById("showPhoneInCardsCheckbox").checked = settings.showPhoneInCards !== false;
+      openModalById("settingsModalBg");
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      settings.theme = document.getElementById("settingTheme").value;
+      settings.compact = document.getElementById("settingCompact").value;
+      settings.currency = document.getElementById("settingCurrency").value;
+      settings.defaultRegion = document.getElementById("settingDefaultRegion").value;
+      settings.phone = document.getElementById("settingsPhoneInput").value.trim();
+      settings.autoFillPhone = document.getElementById("autoFillPhoneCheckbox").checked;
+      settings.showPhoneInCards = document.getElementById("showPhoneInCardsCheckbox").checked;
+
+      if (settings.defaultRegion !== "all") {
+        document.getElementById("regionFilter").value = settings.defaultRegion;
+      }
+
+      saveLocalSettings();
+      applyCustomSettings();
+      updateHeaderUI();
+      renderAds();
+      closeModalById("settingsModalBg");
+    });
+
+    document.getElementById("removePhoneBtn").addEventListener("click", () => {
+      settings.phone = "";
+      saveLocalSettings();
+      document.getElementById("settingsPhoneInput").value = "";
+      updateHeaderUI();
+      renderAds();
+    });
+
+    /* --- Навигация и фильтры --- */
+    document.getElementById("logoBtn").addEventListener("click", () => switchView("all"));
+    document.getElementById("tabAll").addEventListener("click", () => switchView("all"));
+    document.getElementById("tabMine").addEventListener("click", () => switchView("mine"));
+    document.getElementById("tabFav").addEventListener("click", () => switchView("fav"));
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+
+    ["searchInput", "categoryFilter", "regionFilter", "minPrice", "maxPrice", "sortFilter", "onlyWithPhone"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", renderAds);
+      el.addEventListener("change", renderAds);
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModalById(btn.getAttribute("data-close")));
+    });
+
+    if (settings.defaultRegion && settings.defaultRegion !== "all") {
+      document.getElementById("regionFilter").value = settings.defaultRegion;
+    }
+
+    applyCustomSettings();
+    updateHeaderUI();
+  </script>
+</body>
+</html>
